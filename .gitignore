@@ -1,0 +1,8 @@
+# Runtime output — the real log lives in %LOCALAPPDATA%, but don't commit strays
+*.log
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

@@ -1,8 +1,13 @@
 # Wave Link Resume Fix
 
-Wave Link crashes every time this machine resumes from sleep — the virtual audio
-devices get torn down on suspend and Wave Link doesn't survive the
-re-enumeration. Rather than fight it, this just restarts the app on wake.
+Elgato Wave Link crashes every time Windows resumes from sleep — the virtual
+audio devices it depends on get torn down on suspend, and Wave Link doesn't
+survive the re-enumeration. Rather than fight it, this restarts the app on wake
+via a Task Scheduler entry.
+
+> **Status: personal project, shared as-is.** Written with Claude, then tested
+> on my own machine across real sleep/wake cycles. No support, but MIT licensed
+> — fork it freely.
 
 Two scripts in this folder:
 
@@ -13,9 +18,10 @@ Two scripts in this folder:
 
 ## Install
 
-1. Move this folder somewhere stable and local — `C:\Tools\WaveLinkResumeFix\` is
-   fine. Don't leave it in the vault if the vault ever syncs; a missing script is
-   a silently dead task.
+1. Clone or download this repo somewhere stable and local — `C:\Tools\WaveLinkResumeFix\`
+   is fine. Task Scheduler stores an absolute path to the script, so don't put it
+   anywhere that syncs, moves, or gets cleaned up; a missing script is a silently
+   dead task.
 2. Open PowerShell **as administrator**, `cd` into the folder, run:
 
    ```powershell
@@ -120,4 +126,8 @@ per-user.
   chance to flush its config. Mixer settings should survive.
 - If Stream Deck or OBS also come back unhappy after sleep, the same pattern
   works — copy the script and change the process names.
+
+## License
+
+MIT — see `LICENSE`.
 
